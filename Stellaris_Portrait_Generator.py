@@ -90,7 +90,7 @@ def main():
     os.makedirs("DDS_Output", exist_ok=True)
     
     # Variable for the base name of the output files
-    output_file_base_name = "processed_foreground"
+    output_file_base_name = "human"
 
     # --- User Input for Mode Selection ---
     mode = input("Process a 'single' image or a 'batch' of images? (single/batch): ").lower()
@@ -103,12 +103,20 @@ def main():
             print(f"Error: The file '{image_path}' does not exist.")
 
     elif mode == 'batch':
-        # Find all common image types in the current directory
-        image_paths = glob.glob("*.jpg") + glob.glob("*.jpeg") + glob.glob("*.png")
-        if not image_paths:
-            print("No images (.jpg, .jpeg, .png) found in the current directory for batch processing.")
+        folder_path = input("Enter the path to the folder containing images: ")
+        # Ensure the folder path is valid
+        if not os.path.isdir(folder_path):
+            print(f"Error: The folder '{folder_path}' does not exist or is not a directory.")
             return
-            
+        # Find all common image types in the specified directory
+        image_paths = glob.glob(os.path.join(folder_path, "*.jpg")) + \
+                      glob.glob(os.path.join(folder_path, "*.jpeg")) + \
+                      glob.glob(os.path.join(folder_path, "*.png"))
+
+        if not image_paths:
+            print(f"No images (.jpg, .jpeg, .png) found in the folder '{folder_path}' for batch processing.")
+            return
+        
         print(f"Found {len(image_paths)} images for batch processing.")
         for i, image_path in enumerate(image_paths):
             print(f"\n--- Processing image {i+1}/{len(image_paths)}: {image_path} ---")
