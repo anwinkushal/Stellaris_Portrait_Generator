@@ -1,0 +1,50 @@
+Foreground Processor
+This Python script is designed to automate the process of preparing images for use in applications like video games and 3D rendering. It scales images, places them on a custom canvas, and saves them in multiple formats, including the DDS format with mipmaps, which is essential for performance in many 3D engines.
+
+🚀 Features
+Dual Mode Processing: Choose between processing a single image or a batch of images (.jpg, .jpeg, and .png) found in the script's directory.
+
+Image Resizing: Automatically scales the foreground image while preserving its aspect ratio to fit within a predefined height.
+
+Canvas Integration: Places the scaled image onto a transparent canvas of a fixed size, useful for creating consistent asset dimensions.
+
+Multi-Format Output: Generates two types of output files: standard PNG images and optimized DDS files with mipmaps for efficient texture streaming in games.
+
+CUDA Support: Uses the torch library to check for GPU availability, a prerequisite for more complex image processing models you might integrate later.
+
+📋 Requirements
+This script requires both the ImageMagick software and a few Python libraries.
+
+1. ImageMagick
+The Wand library, which the script uses, is a wrapper for ImageMagick. You must install this program separately on your system.
+
+Download: Get the installer from the official ImageMagick download page.
+
+Windows-Specific Instructions: When running the installer, make sure to check the boxes for "Install legacy utilities (e.g., convert.exe)" and, most importantly, "Add application directory to your system path." This allows the script to find the necessary executables.
+
+2. Python Libraries
+Install the required Python packages using pip:
+
+pip install torch Pillow Wand
+
+🛠️ Usage
+Open your terminal or command prompt.
+
+Navigate to the directory where you've saved background.py.
+
+Run the script:
+
+python background.py
+
+The script will then prompt you to choose a mode:
+
+single: Enter this to process a single image. You will be asked to provide the path to the file.
+
+batch: Enter this to automatically find and process all supported image files in the current directory.
+
+📁 Output
+The processed images are automatically saved into two new directories created by the script:
+
+PNG_Output/
+
+DDS_Output/
